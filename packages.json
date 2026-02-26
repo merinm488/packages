@@ -1,0 +1,8 @@
+[
+  {
+    "name": "textdbV1",
+    "description": "A simple client for textdb.dev - a free JSON storage API.",
+    "path": "textdb/textdbV1.js",
+    "docs": "textdb/README.md"
+  }
+]

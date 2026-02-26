@@ -25,21 +25,37 @@
             padding: 2px 6px;
             border-radius: 4px;
             font-size: 14px;
+            display: block;
+            white-space: pre-wrap;
+            word-break: break-all;
         }
     </style>
 </head>
 <body>
     <h1>Packages</h1>
     <p>ES6 modules hosted via GitHub Pages.</p>
+    <div id="packages"></div>
 
-    <div class="package">
-        <h3>textdbV1</h3>
-        <p>A simple client for textdb.dev - a free JSON storage API.</p>
-        <p><strong>Usage:</strong></p>
-        <code>
-            import { setup, save, load } from 'https://merinm488.github.io/packages/textdb/textdbV1.js';
-        </code>
-        <p><a href="./textdb/README.md">Documentation</a></p>
-    </div>
+    <script>
+        const BASE_URL = 'https://merinm488.github.io/packages/';
+
+        fetch('packages.json')
+            .then(res => res.json())
+            .then(packages => {
+                const container = document.getElementById('packages');
+                packages.forEach(pkg => {
+                    const fullUrl = BASE_URL + pkg.path;
+                    container.innerHTML += `
+                        <div class="package">
+                            <h3>${pkg.name}</h3>
+                            <p>${pkg.description}</p>
+                            <p><strong>Usage:</strong></p>
+                            <code>import { ... } from '${fullUrl}';</code>
+                            ${pkg.docs ? `<p><a href="./${pkg.docs}">Documentation</a></p>` : ''}
+                        </div>
+                    `;
+                });
+            });
+    </script>
 </body>
 </html>
